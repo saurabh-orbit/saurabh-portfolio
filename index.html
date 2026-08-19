@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Saurabh — Developer</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050507;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+
+    background:
+    radial-gradient(
+        circle at 15% 15%,
+        rgba(126,75,255,.25),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 85% 25%,
+        rgba(0,220,255,.18),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 50% 90%,
+        rgba(255,0,170,.12),
+        transparent 35%
+    );
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.12;
+
+    background-image:
+    linear-gradient(
+        rgba(255,255,255,.05) 1px,
+        transparent 1px
+    ),
+    linear-gradient(
+        90deg,
+        rgba(255,255,255,.05) 1px,
+        transparent 1px
+    );
+
+    background-size:70px 70px;
+}
+
+
+/* NAV */
+
+nav{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:min(1100px,92%);
+    height:60px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+    background:rgba(8,8,12,.7);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:50px;
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#00eaff;
+}
+
+.navlinks{
+    display:flex;
+    gap:25px;
+}
+
+.navlinks a{
+    text-decoration:none;
+    color:#888;
+    font-size:11px;
+    transition:.3s;
+}
+
+.navlinks a:hover{
+    color:#00eaff;
+}
+
+
+/* SECTIONS */
+
+section{
+    width:min(1150px,90%);
+    margin:auto;
+    padding:120px 0;
+}
+
+.tag{
+    color:#00eaff;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+.title{
+    font-size:clamp(55px,9vw,110px);
+    line-height:.82;
+    letter-spacing:-7px;
+}
+
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    padding-top:140px;
+}
+
+.heroMini{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+
+    padding:10px 15px;
+
+    border:1px solid rgba(0,234,255,.25);
+    border-radius:50px;
+
+    color:#9defff;
+
+    font-size:10px;
+    letter-spacing:1px;
+
+    margin-bottom:30px;
+}
+
+.online{
+    width:7px;
+    height:7px;
+
+    background:#00ff9d;
+
+    border-radius:50%;
+
+    box-shadow:0 0 15px #00ff9d;
+}
+
+.hero h1{
+    font-size:clamp(75px,13vw,165px);
+    line-height:.72;
+    letter-spacing:-12px;
+    font-weight:1000;
+}
+
+.outline{
+    color:transparent;
+    -webkit-text-stroke:1px white;
+}
+
+.gradient{
+    background:
+    linear-gradient(
+        90deg,
+        #8d5cff,
+        #00eaff,
+        #ff39bd
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.heroText{
+    max-width:650px;
+
+    color:#888;
+
+    font-size:18px;
+    line-height:1.7;
+
+    margin-top:40px;
+}
+
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:1px solid #292936;
+
+    background:#0d0d13;
+
+    color:white;
+
+    padding:15px 24px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:12px;
+    font-weight:bold;
+
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-6px);
+
+    border-color:#00eaff;
+
+    box-shadow:
+    0 15px 40px rgba(0,234,255,.12);
+}
+
+.primary{
+    border:0;
+
+    background:
+    linear-gradient(
+        90deg,
+        #7147ff,
+        #00bfff
+    );
+}
+
+
+/* ABOUT */
+
+.aboutGrid{
+    display:grid;
+
+    grid-template-columns:
+    1.3fr .7fr;
+
+    gap:18px;
+}
+
+.box{
+    padding:40px;
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.025);
+
+    transition:.5s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+
+    border-color:#8d5cff;
+}
+
+.aboutText{
+    margin-top:30px;
+
+    color:#999;
+
+    font-size:20px;
+    line-height:1.7;
+}
+
+.aboutBig{
+    min-height:340px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    background:
+    radial-gradient(
+        circle at 80% 20%,
+        rgba(141,92,255,.25),
+        transparent 40%
+    ),
+    #09090f;
+}
+
+.aboutBig strong{
+    font-size:60px;
+    letter-spacing:-5px;
+}
+
+
+/* CARDS */
+
+.card{
+    border:1px solid rgba(255,255,255,.08);
+
+    background:#09090f;
+
+    border-radius:24px;
+
+    cursor:pointer;
+
+    transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    border-color .45s,
+    box-shadow .45s;
+}
+
+.card:hover{
+    transform:
+    translateY(-10px)
+    scale(1.015);
+
+    border-color:#00eaff;
+
+    box-shadow:
+    0 25px 60px rgba(0,234,255,.08);
+}
+
+
+/* SKILLS */
+
+.skills{
+    display:grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap:12px;
+
+    margin-top:50px;
+}
+
+.skill{
+    min-height:160px;
+
+    padding:25px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    font-weight:bold;
+}
+
+.skillIcon{
+    font-size:28px;
+}
+
+
+/* BUILD */
+
+.buildGrid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap:12px;
+
+    margin-top:50px;
+}
+
+.build{
+    min-height:220px;
+    padding:28px;
+}
+
+.buildIcon{
+    font-size:32px;
+    margin-bottom:70px;
+}
+
+
+/* PROJECT */
+
+.project{
+    margin-top:50px;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    background:
+    radial-gradient(
+        circle at 85% 15%,
+        rgba(0,234,255,.15),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 15% 90%,
+        rgba(141,92,255,.18),
+        transparent 30%
+    ),
+
+    #09090f;
+}
+
+.projectLabel{
+    color:#00eaff;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+}
+
+.project h3{
+    font-size:clamp(50px,7vw,90px);
+
+    letter-spacing:-6px;
+
+    margin:20px 0;
+}
+
+.project p{
+    max-width:700px;
+
+    color:#888;
+
+    line-height:1.7;
+}
+
+.tags{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-top:25px;
+}
+
+.projectTag{
+    padding:8px 13px;
+
+    border-radius:50px;
+
+    border:1px solid #292936;
+
+    color:#999;
+
+    font-size:10px;
+}
+
+
+/* LAB */
+
+.labGrid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:14px;
+
+    margin-top:50px;
+}
+
+.lab{
+    min-height:220px;
+
+    padding:30px;
+}
+
+.lab h3{
+    margin-top:60px;
+    margin-bottom:12px;
+}
+
+.lab p{
+    color:#777;
+    line-height:1.6;
+}
+
+
+/* CURRENT */
+
+.current{
+    margin-top:50px;
+
+    padding:40px;
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:#09090f;
+}
+
+.currentLine{
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:22px 0;
+
+    border-bottom:1px solid #222;
+
+    color:#aaa;
+}
+
+.status{
+    color:#00ff9d;
+
+    font-size:10px;
+}
+
+
+/* STATS */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:15px;
+
+    margin-top:50px;
+}
+
+.stat{
+    min-height:210px;
+
+    padding:38px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.stat strong{
+    font-size:70px;
+
+    letter-spacing:-5px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #8d5cff,
+        #00eaff
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.stat span{
+    color:#777;
+}
+
+
+/* FUTURE */
+
+.future{
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:15px;
+
+    margin-top:50px;
+}
+
+.futureCard{
+    padding:35px;
+
+    min-height:190px;
+}
+
+.futureCard h3{
+    font-size:25px;
+
+    margin-bottom:15px;
+}
+
+.futureCard p{
+    color:#777;
+
+    line-height:1.6;
+}
+
+
+/* JOURNEY */
+
+.timeline{
+    margin-top:50px;
+
+    border-left:1px solid #333;
+
+    padding-left:35px;
+}
+
+.timelineItem{
+    position:relative;
+
+    margin-bottom:50px;
+}
+
+.timelineItem::before{
+    content:"";
+
+    position:absolute;
+
+    left:-42px;
+    top:3px;
+
+    width:13px;
+    height:13px;
+
+    border-radius:50%;
+
+    background:#00eaff;
+
+    box-shadow:0 0 20px #00eaff;
+}
+
+.timelineItem h3{
+    font-size:24px;
+}
+
+.timelineItem p{
+    color:#777;
+
+    margin-top:8px;
+}
+
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact h2{
+    font-size:clamp(55px,10vw,125px);
+
+    line-height:.8;
+
+    letter-spacing:-8px;
+}
+
+.contact p{
+    color:#777;
+
+    margin:30px 0;
+}
+
+
+/* SOCIAL */
+
+.socials{
+    display:flex;
+
+    justify-content:center;
+
+    gap:14px;
+}
+
+.social{
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid #292936;
+
+    background:#0b0b11;
+
+    transition:.4s;
+}
+
+.social:hover{
+    transform:
+    translateY(-8px)
+    scale(1.1);
+
+    border-color:#00eaff;
+}
+
+.social svg{
+    width:27px;
+    height:27px;
+
+    fill:none;
+
+    stroke:white;
+
+    stroke-width:1.7;
+}
+
+.github svg{
+    fill:white;
+    stroke:none;
+}
+
+
+/* SIGNATURE */
+
+.signature{
+    width:100%;
+
+    text-align:center;
+
+    padding:
+    130px 5%
+    150px;
+}
+
+.signatureSmall{
+    color:#555;
+
+    font-size:10px;
+
+    letter-spacing:6px;
+
+    margin-bottom:35px;
+}
+
+.signature h2{
+    font-size:clamp(
+        70px,
+        15vw,
+        230px
+    );
+
+    line-height:.72;
+
+    letter-spacing:-13px;
+
+    font-weight:1000;
+}
+
+.signature h2 span{
+    background:
+    linear-gradient(
+        90deg,
+        #8d5cff,
+        #00eaff,
+        #ff39bd,
+        #8d5cff
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+    animation:
+    signatureMove
+    6s linear infinite;
+}
+
+@keyframes signatureMove{
+
+    to{
+        background-position:300%;
+    }
+
+}
+
+
+/* FOOTER */
+
+footer{
+    width:min(1150px,90%);
+
+    margin:auto;
+
+    padding:25px 0;
+
+    border-top:1px solid #222;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:#555;
+
+    font-size:10px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .skills,
+    .buildGrid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .aboutGrid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .navlinks{
+        display:none;
+    }
+
+    .labGrid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .future{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        letter-spacing:-7px;
+    }
+
+    .title{
+        letter-spacing:-4px;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">
+SAURABH<span>.</span>
+</div>
+
+<div class="navlinks">
+
+<a href="#about">ABOUT</a>
+<a href="#skills">SKILLS</a>
+<a href="#projects">PROJECTS</a>
+<a href="#lab">LAB</a>
+<a href="#contact">CONTACT</a>
+
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<div class="heroMini">
+<span class="online"></span>
+WEB DEVELOPER • GAME DEVELOPER
+</div>
+
+<h1>
+
+BUILD.<br>
+
+<span class="outline">
+CREATE.
+</span><br>
+
+<span class="gradient">
+EXPLORE.
+</span>
+
+</h1>
+
+
+<p class="heroText">
+
+I build websites, games and interactive digital
+experiences — turning random ideas into things
+people can actually explore.
+
+</p>
+
+
+<div class="buttons">
+
+<a
+href="#projects"
+class="btn primary">
+
+EXPLORE MY WORK ↗
+
+</a>
+
+<a
+href="#contact"
+class="btn">
+
+LET'S CONNECT
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="tag">
+01 — ABOUT ME
+</div>
+
+
+<div class="aboutGrid">
+
+
+<div class="box">
+
+<h2 class="title">
+
+CREATIVE<br>
+BUILDER.
+
+</h2>
+
+<p class="aboutText">
+
+I'm a web developer and game developer who
+enjoys experimenting, designing and building
+interactive digital experiences.
+
+</p>
+
+</div>
+
+
+<div class="box aboutBig">
+
+<span>
+WHAT I LOVE
+</span>
+
+<strong>
+WEB<br>
++ GAME
+</strong>
+
+<span style="color:#777">
+DESIGN • CODE • CREATE
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="tag">
+02 — SKILLS
+</div>
+
+<h2 class="title">
+
+MY<br>
+STACK.
+
+</h2>
+
+
+<div class="skills">
+
+
+<div
+class="card skill"
+onclick="openInfo(
+'HTML',
+'HTML is the structure behind the websites I create.',
+['Structure','Web','Frontend']
+)">
+
+<div class="skillIcon">
+◇
+</div>
+
+<div>
+HTML
+</div>
+
+</div>
+
+
+<div
+class="card skill"
+onclick="openInfo(
+'CSS',
+'CSS is where I create layouts, visual designs, animations and smooth interactions.',
+['Design','Animation','Responsive']
+)">
+
+<div class="skillIcon">
+✦
+</div>
+
+<div>
+CSS
+</div>
+
+</div>
+
+
+<div
+class="card skill"
+onclick="openInfo(
+'JavaScript',
+'JavaScript powers interactive features, dynamic interfaces and browser games.',
+['Logic','Interaction','Games']
+)">
+
+<div class="skillIcon">
+JS
+</div>
+
+<div>
+JavaScript
+</div>
+
+</div>
+
+
+<div
+class="card skill"
+onclick="openInfo(
+'Responsive Web Design',
+'Websites designed to work smoothly across desktop, tablet and mobile.',
+['Mobile','Desktop','Responsive']
+)">
+
+<div class="skillIcon">
+◫
+</div>
+
+<div>
+Responsive
+</div>
+
+</div>
+
+
+<div
+class="card skill"
+onclick="openInfo(
+'GitHub',
+'I use GitHub to manage, store and share my projects and code.',
+['Git','Projects','Code']
+)">
+
+<div class="skillIcon">
+⌘
+</div>
+
+<div>
+GitHub
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- WHAT I BUILD -->
+
+<section>
+
+<div class="tag">
+03 — WHAT I BUILD
+</div>
+
+<h2 class="title">
+IDEAS →<br>
+REALITY.
+</h2>
+
+
+<div class="buildGrid">
+
+
+<div
+class="card build"
+onclick="openInfo(
+'Websites',
+'Creative, modern and responsive websites built around unique ideas.',
+['HTML','CSS','JavaScript']
+)">
+
+<div class="buildIcon">
+🌐
+</div>
+
+<h3>
+Websites
+</h3>
+
+</div>
+
+
+<div
+class="card build"
+onclick="openInfo(
+'Games',
+'Browser games and experimental gameplay projects.',
+['Game Dev','JavaScript','Interactive']
+)">
+
+<div class="buildIcon">
+🎮
+</div>
+
+<h3>
+Games
+</h3>
+
+</div>
+
+
+<div
+class="card build"
+onclick="openInfo(
+'UI / UX',
+'Interfaces focused on clean layouts, interactions and user experience.',
+['UI','UX','Design']
+)">
+
+<div class="buildIcon">
+🎨
+</div>
+
+<h3>
+UI / UX
+</h3>
+
+</div>
+
+
+<div
+class="card build"
+onclick="openInfo(
+'Interactive Effects',
+'Cursor effects, hover animations, transitions and interactive elements.',
+['Animation','Effects','Interaction']
+)">
+
+<div class="buildIcon">
+⚡
+</div>
+
+<h3>
+Interactive Effects
+</h3>
+
+</div>
+
+
+<div
+class="card build"
+onclick="openInfo(
+'Responsive Websites',
+'Web experiences that adapt to different screen sizes.',
+['Mobile','Tablet','Desktop']
+)">
+
+<div class="buildIcon">
+📱
+</div>
+
+<h3>
+Responsive Web
+</h3>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- PROJECT -->
+
+<section id="projects">
+
+<div class="tag">
+04 — MY PROJECTS
+</div>
+
+<h2 class="title">
+SELECTED<br>
+WORK.
+</h2>
+
+
+<div class="project">
+
+<div class="projectLabel">
+FEATURED GAME • BROWSER
+</div>
+
+<h3>
+Battle Arena
+</h3>
+
+
+<p>
+
+A browser shooter featuring different
+game modes including the new
+<b>Infinity Mode</b>, where enemies keep
+entering the arena.
+
+</p>
+
+
+<div class="tags">
+
+<div class="projectTag">
+HTML
+</div>
+
+<div class="projectTag">
+CSS
+</div>
+
+<div class="projectTag">
+JavaScript
+</div>
+
+<div class="projectTag">
+INFINITY MODE
+</div>
+
+</div>
+
+
+<div class="buttons">
+
+
+<!-- IMPORTANT: DIRECT GAME OPEN -->
+
+<button
+class="btn primary"
+onclick="playGame()">
+
+🎮 PLAY GAME
+
+</button>
+
+
+<button
+class="btn"
+onclick="openInfo(
+'Battle Arena',
+'A browser shooter with Normal, Crazy and Infinity Mode. Infinity Mode continuously brings new enemies into the arena.',
+['HTML','CSS','JavaScript','Infinity Mode']
+)">
+
+EXPLORE PROJECT
+
+</button>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- CREATIVE LAB -->
+
+<section id="lab">
+
+<div class="tag">
+05 — CREATIVE LAB
+</div>
+
+<h2 class="title">
+EXPERIMENT.<br>
+CREATE.<br>
+REPEAT.
+</h2>
+
+
+<div class="labGrid">
+
+
+<div
+class="card lab"
+onclick="openInfo(
+'CSS Animations',
+'Experiments with smooth CSS animations and transitions.',
+['CSS','Animation']
+)">
+
+<small>
+01
+</small>
+
+<h3>
+CSS Animations
+</h3>
+
+<p>
+Visual experiments and smooth transitions.
+</p>
+
+</div>
+
+
+<div
+class="card lab"
+onclick="openInfo(
+'JavaScript Experiments',
+'Small interactive experiments made with JavaScript.',
+['JavaScript','Interaction']
+)">
+
+<small>
+02
+</small>
+
+<h3>
+JavaScript Experiments
+</h3>
+
+<p>
+Interactive browser experiments.
+</p>
+
+</div>
+
+
+<div
+class="card lab"
+onclick="openInfo(
+'Interactive Effects',
+'Cursor effects, hover interactions and unusual UI experiments.',
+['Effects','UI']
+)">
+
+<small>
+03
+</small>
+
+<h3>
+Interactive Effects
+</h3>
+
+<p>
+Making interfaces feel alive.
+</p>
+
+</div>
+
+
+<div
+class="card lab"
+onclick="openInfo(
+'Mini Projects',
+'Small weird and fun projects built while experimenting.',
+['Mini Projects','Fun']
+)">
+
+<small>
+04
+</small>
+
+<h3>
+Mini Projects
+</h3>
+
+<p>
+Small ideas turned into projects.
+</p>
+
+</div>
+
+
+<div
+class="card lab"
+onclick="openInfo(
+'Game Experiments',
+'Testing new mechanics and gameplay ideas.',
+['Games','Mechanics']
+)">
+
+<small>
+05
+</small>
+
+<h3>
+Game Experiments
+</h3>
+
+<p>
+Trying different gameplay concepts.
+</p>
+
+</div>
+
+
+<div
+class="card lab"
+onclick="openInfo(
+'AI Experiments',
+'Future experiments combining AI with creative projects.',
+['AI','Experiments']
+)">
+
+<small>
+06
+</small>
+
+<h3>
+AI Experiments
+</h3>
+
+<p>
+Exploring what can be built with AI.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- CURRENT -->
+
+<section>
+
+<div class="tag">
+06 — CURRENTLY BUILDING
+</div>
+
+
+<div class="current">
+
+<h2 class="title">
+IN<br>
+PROGRESS.
+</h2>
+
+
+<div
+class="currentLine card"
+onclick="openInfo(
+'New Websites',
+'Currently focusing on new creative website projects.',
+['Web','Design']
+)">
+
+<span>
+🌐 New Website Projects
+</span>
+
+<span class="status">
+● BUILDING
+</span>
+
+</div>
+
+
+<div
+class="currentLine card"
+onclick="openInfo(
+'New Games',
+'Currently working on new game ideas and projects.',
+['Games','Development']
+)">
+
+<span>
+🎮 New Game Projects
+</span>
+
+<span class="status">
+● BUILDING
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- JOURNEY -->
+
+<section>
+
+<div class="tag">
+07 — MY JOURNEY
+</div>
+
+<h2 class="title">
+THE<br>
+JOURNEY.
+</h2>
+
+
+<div class="timeline">
+
+
+<div class="timelineItem">
+
+<h3>
+Started Coding
+</h3>
+
+<p>
+Started exploring coding and digital creation.
+</p>
+
+</div>
+
+
+<div class="timelineItem">
+
+<h3>
+First Website
+</h3>
+
+<p>
+Started building websites and experimenting with design.
+</p>
+
+</div>
+
+
+<div class="timelineItem">
+
+<h3>
+First Game
+</h3>
+
+<p>
+Started creating games and gameplay mechanics.
+</p>
+
+</div>
+
+
+<div class="timelineItem">
+
+<h3>
+GitHub
+</h3>
+
+<p>
+Started keeping projects and code organised.
+</p>
+
+</div>
+
+
+<div class="timelineItem">
+
+<h3>
+10+ Projects
+</h3>
+
+<p>
+Continued building websites, games and experiments.
+</p>
+
+</div>
+
+
+<div class="timelineItem">
+
+<h3>
+Future Goals
+</h3>
+
+<p>
+Bigger games, better websites and more creative ideas.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- STATS -->
+
+<section>
+
+<div class="tag">
+08 — STATS
+</div>
+
+<h2 class="title">
+BY THE<br>
+NUMBERS.
+</h2>
+
+
+<div class="stats">
+
+
+<div
+class="card stat"
+onclick="openInfo(
+'10+ Projects',
+'A collection of websites, games and experiments built over time.',
+['Projects']
+)">
+
+<strong>
+10+
+</strong>
+
+<span>
+Projects
+</span>
+
+</div>
+
+
+<div
+class="card stat"
+onclick="openInfo(
+'6+ Games',
+'Different game projects and experiments.',
+['Games']
+)">
+
+<strong>
+6+
+</strong>
+
+<span>
+Games
+</span>
+
+</div>
+
+
+<div
+class="card stat"
+onclick="openInfo(
+'5+ Websites',
+'Creative and responsive websites.',
+['Websites']
+)">
+
+<strong>
+5+
+</strong>
+
+<span>
+Websites
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- FUTURE -->
+
+<section>
+
+<div class="tag">
+09 — FUTURE BUILDS
+</div>
+
+<h2 class="title">
+WHAT'S<br>
+NEXT?
+</h2>
+
+
+<div class="future">
+
+
+<div
+class="card futureCard"
+onclick="openInfo(
+'Unity Game',
+'A bigger Unity game with new mechanics, maps and gameplay ideas.',
+['Unity','Game Dev']
+)">
+
+<h3>
+🎮 Unity Game
+</h3>
+
+<p>
+A bigger game project with new mechanics,
+maps and gameplay ideas.
+</p>
+
+</div>
+
+
+<div
+class="card futureCard"
+onclick="openInfo(
+'More Websites',
+'More interactive and creative web experiences.',
+['Web','Creative']
+)">
+
+<h3>
+🌐 More Websites
+</h3>
+
+<p>
+More creative websites and interactive experiences.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<div class="tag">
+10 — CONTACT
+</div>
+
+
+<h2>
+
+HAVE AN<br>
+
+IDEA?
+
+<br>
+
+<span class="gradient">
+LET'S BUILD IT.
+</span>
+
+</h2>
+
+
+<p>
+Want to connect or talk about a project?
+</p>
+
+
+<div class="socials">
+
+
+<a
+class="social"
+href="https://www.instagram.com/rajput_saurabh._.88/"
+target="_blank">
+
+<svg viewBox="0 0 24 24">
+
+<rect
+x="3"
+y="3"
+width="18"
+height="18"
+rx="5"/>
+
+<circle
+cx="12"
+cy="12"
+r="4"/>
+
+<circle
+cx="17.5"
+cy="6.5"
+r="1"/>
+
+</svg>
+
+</a>
+
+
+<a
+class="social github"
+href="https://github.com/saurabh-orbit"
+target="_blank">
+
+<svg viewBox="0 0 24 24">
+
+<path d="
+M12 .5
+C5.65 .5 .5 5.65 .5 12
+c0 5.08 3.29 9.38 7.86 10.9
+.58 .1 .79-.25 .79-.56
+v-2.16
+c-3.2 .7-3.87-1.36-3.87-1.36
+-.53-1.33-1.28-1.68-1.28-1.68
+-1.04-.71 .08-.7 .08-.7
+1.15 .08 1.76 1.18 1.76 1.18
+1.03 1.76 2.7 1.25 3.36 .96
+.1-.75 .4-1.25 .73-1.54
+-2.55-.29-5.23-1.28-5.23-5.7
+0-1.26 .45-2.29 1.18-3.1
+-.12-.29-.51-1.47 .11-3.06
+0 0 .96-.31 3.15 1.18
+a10.9 10.9 0 0 1 5.74 0
+c2.19-1.49 3.15-1.18 3.15-1.18
+.62 1.59 .23 2.77 .11 3.06
+.73 .81 1.18 1.84 1.18 3.1
+0 4.43-2.69 5.4-5.25 5.68
+.41 .35 .78 1.04 .78 2.1
+v3.11
+c0 .31 .21 .67 .8 .56
+A11.51 11.51 0 0 0 23.5 12
+C23.5 5.65 18.35 .5 12 .5z"/>
+
+</svg>
+
+</a>
+
+
+<a
+class="social"
+href="tel:+918769530768">
+
+<svg viewBox="0 0 24 24">
+
+<path d="
+M6.6 2.8
+l2.2-.5
+c.6-.1 1.2.2 1.4.8
+l1 2.5
+c.2.5 .1 1-.3 1.4
+L9.5 8.4
+c1 2 2.6 3.6 4.6 4.6
+l1.4-1.4
+c.4-.4 .9-.5 1.4-.3
+l2.5 1
+c.6 .2 .9 .8 .8 1.4
+l-.5 2.2
+c-.1 .6-.7 1.1-1.3 1.1
+C10.5 17 7 13.5 7 13.5
+3.5 10 3 6.5 3 4.1
+c0-.6 .5-1.2 1.1-1.3
+l2.5-.5z"/>
+
+</svg>
+
+</a>
+
+
+</div>
+
+</section>
+
+
+
+<!-- SIGNATURE -->
+
+<section class="signature">
+
+<div class="signatureSmall">
+THIS IS MY PLAYGROUND
+</div>
+
+<h2>
+
+CRAFTED<br>
+
+<span>
+BY SAURABH.
+</span>
+
+</h2>
+
+</section>
+
+
+
+<footer>
+
+<span>
+© 2026 SAURABH
+</span>
+
+<span>
+CODE • CREATE • EXPLORE
+</span>
+
+</footer>
+
+
+
+<script>
+
+/* =========================
+   OPEN GAME
+========================= */
+
+function playGame(){
+
+    /*
+       IMPORTANT:
+       Game file MUST be in the
+       SAME folder as index.html
+    */
+
+    window.location.href =
+        "Battle_Arena_Infinity_v2.html";
+
+}
+
+
+/* =========================
+   INFO POPUPS
+========================= */
+
+function openInfo(title,text,tags){
+
+    let popup = document.createElement("div");
+
+    popup.style.position="fixed";
+    popup.style.inset="0";
+    popup.style.zIndex="9999";
+
+    popup.style.background="rgba(0,0,0,.85)";
+
+    popup.style.backdropFilter="blur(15px)";
+
+    popup.style.display="flex";
+    popup.style.alignItems="center";
+    popup.style.justifyContent="center";
+
+    popup.innerHTML=`
+
+    <div style="
+        width:min(700px,90%);
+        background:#0b0b11;
+        border:1px solid #292936;
+        border-radius:28px;
+        padding:40px;
+    ">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+        ">
+
+            <span style="
+                color:#00eaff;
+                letter-spacing:3px;
+                font-size:10px;
+            ">
+                EXPLORE
+            </span>
+
+            <button
+            onclick="this.closest('div[style]').parentElement.remove()"
+            style="
+                width:40px;
+                height:40px;
+                border-radius:50%;
+                border:1px solid #333;
+                background:#111;
+                color:white;
+                font-size:20px;
+                cursor:pointer;
+            ">
+                ×
+            </button>
+
+        </div>
+
+
+        <h2 style="
+            font-size:48px;
+            letter-spacing:-4px;
+            margin:35px 0 15px;
+        ">
+            ${title}
+        </h2>
+
+
+        <p style="
+            color:#888;
+            line-height:1.7;
+        ">
+            ${text}
+        </p>
+
+
+        <div style="
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+            margin-top:25px;
+        ">
+
+            ${tags.map(tag => `
+
+                <span style="
+                    padding:8px 13px;
+                    border:1px solid #292936;
+                    border-radius:50px;
+                    color:#999;
+                    font-size:10px;
+                ">
+                    ${tag}
+                </span>
+
+            `).join("")}
+
+        </div>
+
+    </div>
+
+    `;
+
+
+    document.body.appendChild(popup);
+
+}
+
+</script>
+
+
+</body>
+</html>
